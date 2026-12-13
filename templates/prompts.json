@@ -1,0 +1,185 @@
+{
+  "version": "1.0.0",
+  "models": {
+    "minimax-h3": {
+      "label": "MiniMax H3 (Hailuo)",
+      "strengths": ["micro-expressions", "smooth physics", "cinematic camera dolly/orbit", "consistent human faces"],
+      "recommended_ratios": ["16:9", "9:16", "1:1"],
+      "max_prompt_chars": 1500
+    },
+    "wan3": {
+      "label": "Wan 3 (Tongyi Wanxiang)",
+      "strengths": ["Chinese & English bilingual prompts", "complex multi-subject choreography", "stylized 2.5D/anime lighting", "text legibility"],
+      "recommended_ratios": ["16:9", "9:16", "4:3"],
+      "max_prompt_chars": 1500
+    },
+    "seedance": {
+      "label": "Seedance",
+      "strengths": ["fast rhythm cuts", "dynamic dance & action continuity", "first-to-last frame transitions", "short-form vertical ads"],
+      "recommended_ratios": ["9:16", "16:9"],
+      "max_prompt_chars": 1200
+    }
+  },
+  "templates": [
+    {
+      "id": "product-hero-orbit",
+      "category": "commercial",
+      "recommended_model": "minimax-h3",
+      "ratio": "16:9",
+      "duration_sec": 6,
+      "title": "Product Hero 180-Degree Studio Orbit",
+      "variables": ["subject", "surface", "lighting"],
+      "defaults": {
+        "subject": "matte black mechanical keyboard with glowing amber keycaps",
+        "surface": "dark brushed slate pedestal with subtle mist",
+        "lighting": "rim-lit studio softbox with warm specular reflections"
+      },
+      "prompt": "Slow, ultra-smooth 180-degree orbital camera push around {subject} resting on {surface}. {lighting}. Crisp micro-texture focus, shallow depth of field, 85mm macro cinema lens, steady exposure, realistic reflections, no sudden zooms.",
+      "negative_cues": ["warped logo", "flickering reflections", "jittery camera", "morphing edges"]
+    },
+    {
+      "id": "unboxing-macro-reveal",
+      "category": "commercial",
+      "recommended_model": "seedance",
+      "ratio": "9:16",
+      "duration_sec": 5,
+      "title": "Vertical Short-Form Product Reveal",
+      "variables": ["subject", "action", "mood"],
+      "defaults": {
+        "subject": "minimalist glass perfume bottle with gold cap",
+        "action": "gentle water ripples expanding outward as petals drift past",
+        "mood": "luxury sunlit editorial, crisp high-key highlights"
+      },
+      "prompt": "Vertical 9:16 commercial close-up of {subject}, {action}. Camera performs a controlled upward tilt into an eye-level hero hold. {mood}, 50mm prime lens, photorealistic glass caustics, smooth 24fps motion.",
+      "negative_cues": ["distorted hands", "melting bottle", "blurry text", "abrupt frame skip"]
+    },
+    {
+      "id": "cyberpunk-rain-tracking",
+      "category": "cinematic",
+      "recommended_model": "minimax-h3",
+      "ratio": "16:9",
+      "duration_sec": 6,
+      "title": "Rainy Neon Street Tracking Shot",
+      "variables": ["subject", "location", "camera"],
+      "defaults": {
+        "subject": "a courier in a weathered translucent raincoat carrying a glowing silver case",
+        "location": "rain-slicked East Asian night alley lined with teal and crimson signage",
+        "camera": "low-angle Steadicam backward tracking shot"
+      },
+      "prompt": "{camera} following {subject} walking steadily through {location}. Raindrops splash realistically on wet asphalt reflecting neon bokeh, subtle steam rising from street vents, anamorphic 35mm lens flare, film grain, consistent wardrobe and gait throughout.",
+      "negative_cues": ["extra limbs", "teleporting background", "static rain streaks", "face morphing"]
+    },
+    {
+      "id": "wuxia-bamboo-duel",
+      "category": "cinematic",
+      "recommended_model": "wan3",
+      "ratio": "16:9",
+      "duration_sec": 6,
+      "title": "Chinese Aesthetic Misty Bamboo Action",
+      "variables": ["subject", "motion", "atmosphere"],
+      "defaults": {
+        "subject": "身着青灰长袍的剑客立于竹海石阶之上",
+        "motion": "长袖随风拂动，拔剑缓步转身，竹叶在镜头前景轻旋飘落",
+        "atmosphere": "清晨薄雾笼罩，丁达尔光束穿透翠绿竹林，电影级胶片冷暖对比"
+      },
+      "prompt": "{subject}，{motion}。{atmosphere}。镜头采用缓慢横移跟拍并轻微推进，中近景构图，衣料褶皱与发丝物理自然，画面稳定无畸变。",
+      "negative_cues": ["手指畸形", "武器弯曲穿模", "画面闪烁", "字幕水印"]
+    },
+    {
+      "id": "portrait-emotional-push",
+      "category": "portrait",
+      "recommended_model": "minimax-h3",
+      "ratio": "9:16",
+      "duration_sec": 6,
+      "title": "Intimate Portrait Micro-Expression Push-In",
+      "variables": ["subject", "expression", "lighting"],
+      "defaults": {
+        "subject": "young architect sitting beside a rain-streaked cafe window",
+        "expression": "looks down at a notebook, pauses thoughtfully, then glances up toward the window with a subtle calm smile",
+        "lighting": "soft overcast window key light with warm cafe tungsten bokeh behind"
+      },
+      "prompt": "Medium close-up cinematic portrait of a {subject}, who {expression}. Very slow dolly-in camera movement, natural blinking and subtle breathing, {lighting}, 85mm f/1.8 lens, faithful facial identity from first frame to last.",
+      "negative_cues": ["plastic skin", "asymmetric eyes", "uncanny teeth", "head warping"]
+    },
+    {
+      "id": "anime-rooftop-sunset",
+      "category": "anime",
+      "recommended_model": "wan3",
+      "ratio": "16:9",
+      "duration_sec": 5,
+      "title": "Golden Hour Anime Rooftop Breeze",
+      "variables": ["subject", "backdrop", "motion"],
+      "defaults": {
+        "subject": "high school student leaning against a chain-link rooftop fence holding headphones",
+        "backdrop": "sprawling coastal city beneath towering cumulus clouds glowing orange and violet at sunset",
+        "motion": "evening wind ripples jacket hem and hair strands while distant train crosses a bridge"
+      },
+      "prompt": "High-budget Japanese theatrical anime scene, {subject} overlooking {backdrop}. {motion}. Gentle crane rise revealing the horizon, crisp cel linework, painterly sky reflections, coherent character design.",
+      "negative_cues": ["3D plastic shading", "broken lineart", "shifting face proportions", "frame stutter"]
+    },
+    {
+      "id": "first-last-day-to-night",
+      "category": "transition",
+      "recommended_model": "seedance",
+      "ratio": "16:9",
+      "duration_sec": 6,
+      "title": "Day-to-Night Architectural Timelapse Morph",
+      "variables": ["subject", "transition", "camera"],
+      "defaults": {
+        "subject": "modern glass library courtyard surrounded by autumn ginkgo trees",
+        "transition": "smooth accelerated sunset shifting from crisp afternoon sunlight into deep twilight as warm interior lights turn on window by window",
+        "camera": "locked tripod wide shot with ultra-subtle forward drift"
+      },
+      "prompt": "{camera} of {subject}. {transition}. Moving clouds cast continuous shadows across the plaza while pedestrians blur softly in motion, consistent architectural geometry and perspective lines.",
+      "negative_cues": ["bending pillars", "flickering exposure steps", "hallucinated buildings"]
+    },
+    {
+      "id": "food-steam-slowmo",
+      "category": "commercial",
+      "recommended_model": "minimax-h3",
+      "ratio": "9:16",
+      "duration_sec": 5,
+      "title": "Culinary Steam & Pour Slow-Motion",
+      "variables": ["subject", "action", "lighting"],
+      "defaults": {
+        "subject": "handmade ceramic bowl of rich tonkotsu ramen with soft-boiled egg",
+        "action": "golden broth pours smoothly from a ladle as wisps of aromatic steam curl upward in slow motion",
+        "lighting": "warm directional tabletop backlight illuminating steam particles against a dark izakaya counter"
+      },
+      "prompt": "High-speed 120fps slow-motion culinary shot of {subject}. {action}. {lighting}. 100mm macro lens, appetizing surface sheen, natural liquid viscosity, subtle forward push-in.",
+      "negative_cues": ["frozen liquid", "floating utensils", "unnatural froth", "color banding"]
+    },
+    {
+      "id": "dynamic-street-dance",
+      "category": "action",
+      "recommended_model": "seedance",
+      "ratio": "9:16",
+      "duration_sec": 5,
+      "title": "High-Energy Vertical Street Choreography",
+      "variables": ["subject", "setting", "camera"],
+      "defaults": {
+        "subject": "street dancer wearing an oversized cream hoodie and cargo pants",
+        "setting": "sunlit concrete skatepark under an urban overpass",
+        "camera": "energetic handheld gimbal orbit syncing subtly with footwork"
+      },
+      "prompt": "{camera} capturing a {subject} performing crisp hip-hop footwork and a clean spin inside {setting}. Natural cloth inertia, sharp sneakers contact on concrete, natural daylight shadows, stable anatomy throughout fast movement.",
+      "negative_cues": ["rubber legs", "duplicated feet", "melting shoes", "ghosting trails"]
+    },
+    {
+      "id": "isometric-tech-explainer",
+      "category": "commercial",
+      "recommended_model": "wan3",
+      "ratio": "16:9",
+      "duration_sec": 5,
+      "title": "Clean 3D Isometric Hardware Assembly",
+      "variables": ["subject", "motion", "palette"],
+      "defaults": {
+        "subject": "minimalist aluminum mini-PC workstation",
+        "motion": "top enclosure lifts smoothly in exploded-view motion revealing copper heatpipes and glowing fan blades before resealing cleanly",
+        "palette": "soft off-white studio cyclorama with cool slate and mint accents"
+      },
+      "prompt": "Clean industrial design 3D render of {subject} on {palette}. {motion}. Orthographic 3/4 camera angle with gentle parallax glide, physically accurate brushed metal roughness, ultra-clean commercial lighting.",
+      "negative_cues": ["clipping components", "asymmetrical screws", "noisy shadows", "watermarks"]
+    }
+  ]
+}
